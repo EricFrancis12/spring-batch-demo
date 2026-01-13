@@ -40,8 +40,8 @@ public class BatchAppApplication {
     }
 
     @Bean
-    protected Job maskingJob(JobRepository jobRepo, Step maskingStep) {
-        return new JobBuilder("masking-job", jobRepo).start(maskingStep).build();
+    protected Job maskingJob(JobRepository jobRepo, Step maskingStep, BatchJobCompletedListener listener) {
+        return new JobBuilder("masking-job", jobRepo).start(maskingStep).listener(listener).build();
     }
 
     public static void main(String[] args) {
